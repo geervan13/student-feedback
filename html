@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Form</title>
+</head>
+<body>
+  <form id="feedbackForm">
+    <input type="text" id="name" placeholder="Name" required><br>
+    <input type="text" id="course" placeholder="Course" required><br>
+    <select id="rating" required>
+      <option value="">Rating</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select><br>
+    <textarea id="comments" placeholder="Comments" required></textarea><br>
+    <input type="file" id="file" accept=".pdf,.jpg,.png"><br>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="successMsg" style="color:green;display:none;">Success!</p>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = {
+        name: this.name.value.trim(),
+        course: this.course.value.trim(),
+        rating: this.rating.value,
+        comments: this.comments.value.trim(),
+        file: this.file.files[0]?.name || 'none'
+      };
+      
+      if (!formData.name || !formData.course || !formData.rating || !formData.comments) {
+        alert('Fill all fields');
+        return;
+      }
+      
+      console.log(formData);
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
